@@ -1,0 +1,239 @@
+:: StoryTitle
+Shadows over Detective Signal
+
+:: StoryData
+{
+  "ifid": "55E8FD48-1B8A-4E63-AA0E-97914B87D8A8",
+  "format": "SugarCube",
+  "format-version": "2.30.0",
+  "start": "Start",
+  "tag-colors": {},
+  "zoom": 1
+}
+
+:: StoryStylesheet
+body { background: #263238; color: #eceff1; }
+#story-caption { color: #ffca28; border-color: #ffca28; }
+a { color: #ffca28; }
+a:hover { color: #d84315; }
+.tw-stats { border: 1px solid #ffca28; padding: 0.5em; margin-bottom: 1em; }
+.passage { max-width: 40em; line-height: 1.6; }
+
+:: StoryJavaScript
+window.EndlessEngine = window.EndlessEngine || {};
+Setup.endlessEncounters = ["sabotaged automaton", "false alibi", "spring jam", "witness drone"];
+Setup.endlessItems = ["magnifying monocle", "winding key", "case cog", "evidence gear"];
+Setup.endlessSeed = 21717424;
+
+:: StoryInit[init]
+<<set $chapter to 1>>
+<<set $endlessScore to 0>>
+<<set $Resolve to 3>>
+<<set $Health to 4>>
+<<set $Insight to 2>>
+<<set $Reputation to 1>>
+<<set $inventory to ["evidence gear", "magnifying monocle"]>>
+<<set $endlessMode to false>>
+
+:: StoryCaption
+<div class="tw-stats">Resolve: @@#stat-Resolve;{{$Resolve}}@@ | Health: @@#stat-Health;{{$Health}}@@ | Insight: @@#stat-Insight;{{$Insight}}@@ | Reputation: @@#stat-Reputation;{{$Reputation}}@@<br>Chapter: {$chapter} | Endless: {$endlessMode ? 'ON' : 'off'}<br>Items: <<for _i range $inventory>>• _i <</for>></div>
+
+:: Start
+// Clockwork Detective — seed 21717424
+''Shadows over Detective Signal''
+
+As a automat detective, you stand at the edge of automaton parlor, while Brass Yard Precinct and Tick-Tock Union circle for advantage.
+
+[[Step into the story|Awakening]]
+
+:: AppealFaction
+Brass Yard Precinct offers resources — strings attached to your future choices.
+
+[[Accept their plan|ClimaxGate]]
+[[Forge your own|ClimaxGate]]
+
+:: Awakening
+Dawn breaks over mayor's clocktower. As automat detective, you clutch the evidence gear while Brass Yard Precinct scouts whisper of Tick-Tock Union.
+
+[[Deduce boldly|PathBold]]
+[[Observe and plan|PathCautious]]
+[[Seek allies first|PathSocial]]
+
+:: ClashRivals
+Tick-Tock Union strikes at mayor's clocktower. <<set $Resolve to $Resolve + 1>> if you hold the line.
+
+[[Fight on|ClimaxGate]]
+[[Offer terms|ClimaxGate]]
+
+:: ClimaxGate
+Every path funnels here: mayor's clocktower will remember what you do next.
+
+[[Bet everything on courage|FinalGamble]]
+[[Trade reputation for safety|FinalTrade]]
+
+:: ConsequenceInsight
+In mayor's clocktower, you interrogate while factions reshape the board. The evidence gear hums with possibility.
+
+[[Follow the clue|RisingStakes]]
+
+:: ConsequenceResolve
+In mayor's clocktower, you interrogate while factions reshape the board. The evidence gear hums with possibility.
+
+[[Continue toward the heart|RisingStakes]]
+
+:: EndingBittersweet
+''Bittersweet''
+
+Case closed, but your partner's memory cylinder is cracked.
+
+<<set $Insight to $Insight + 1>>
+
+[[Enter Endless Horizon mode|EnterEndless]]
+[[Rest — close this chapter|Start]]
+
+:: EndingFall
+''Collapse''
+
+Wrong gear blamed; injustice rusts into law.
+
+<<set $Health to 0>>
+
+[[Enter Endless Horizon mode|EnterEndless]]
+[[Rest — close this chapter|Start]]
+
+:: EndingTriumph
+''Victory''
+
+Mastermind unmasked; the city's mainspring ticks true again.
+
+<<set $Reputation to $Reputation + 2>>
+
+[[Enter Endless Horizon mode|EnterEndless]]
+[[Rest — close this chapter|Start]]
+
+:: EndlessAftermath
+<<if $lastEndlessHealthDelta lt 0>>You stagger, counting the cost of <<print $lastEncounter>>.
+<<else>>You savor a hard-won beat after <<print $lastEncounter>>.
+<</if>>
+Loot tally: <<print $endlessScore>> | Stakes rise with chapter <<print $chapter>>.
+
+[[Another encounter awaits|EndlessEncounter]]
+[[Pause — return to title arc|Start]]
+
+:: EndlessEncounter
+<<silently>>
+<<set $chapter to $chapter + 1>>
+<<set _idx to random(0, Setup.endlessEncounters.length - 1)>>
+<<set $lastEncounter to Setup.endlessEncounters[_idx]>>
+<<set _loot to random(1, 3)>>
+<<set $endlessScore to $endlessScore + _loot>>
+<<set _risk to random(0, 2)>>
+<<if _risk eq 0>><<set $Health to $Health - 1>><<set $lastEndlessHealthDelta to -1>>
+<<else>><<set $Resolve to $Resolve + 1>><<set $lastEndlessHealthDelta to 1>><</if>>
+<<if random(0,1) eq 1>><<set $inventory to $inventory.concat([Setup.endlessItems[random(0, Setup.endlessItems.length - 1)]])>><</if>>
+<</silently>>
+''Chapter <<print $chapter>> — Endless Horizon''
+
+Procedural tide: **<<print $lastEncounter>>** unfolds across mayor's clocktower. You interrogate because stopping is not in the Clockwork Detective charter.
+
+[[Continue the horizon|EndlessAftermath]]
+
+:: EnterEndless
+<<set $endlessMode to true>>
+''Endless Horizon'' opens: procedural chapters stitched from Clockwork Detective folklore — deduce, wind, trace without final credits.
+
+[[Begin the endless chapter|EndlessEncounter]]
+
+:: FinalGamble
+<<silently>>
+<<set _score to $Resolve + $Health + $Insight + $Reputation>>
+<</silently>>
+The moment crystallizes in <<print 'mayor's clocktower'>>.
+
+<<if _score gte 10>>[[Triumph|EndingTriumph]]
+<<elseif _score gte 6>>[[Bittersweet close|EndingBittersweet]]
+<<else>>[[Fall|EndingFall]]<</if>>
+
+:: FinalTrade
+<<silently>>
+<<set _score to $Resolve + $Health + $Insight + $Reputation>>
+<</silently>>
+The moment crystallizes in <<print 'mayor's clocktower'>>.
+
+<<if _score gte 10>>[[Triumph|EndingTriumph]]
+<<elseif _score gte 6>>[[Bittersweet close|EndingBittersweet]]
+<<else>>[[Fall|EndingFall]]<</if>>
+
+:: MidLoot
+Hidden caches reveal trade goods — you tuck one beside the evidence gear.
+
+[[Move on|RisingStakes]]
+
+:: MidParley
+Negotiators from Brass Yard Precinct demand proof you still serve the common cause.
+
+[[Seal the deal|RisingStakes]]
+
+:: MidRecovery
+You bind wounds and recalibrate plans beneath mayor's clocktower's looming architecture.
+
+[[Regroup|RisingStakes]]
+
+:: MidRumor
+You seed gossip about Tick-Tock Union; <<set $Reputation to $Reputation + 1>> if it sticks.
+
+[[Watch fallout|RisingStakes]]
+
+:: MidTrap
+A snare meant for Tick-Tock Union might also catch innocents. <<set $Insight to $Insight + 1>>
+
+[[Spring it|RisingStakes]]
+
+:: PathBold
+You choose speed over safety, ready to trace through the mayor's clocktower.
+
+[[Press the advantage|TrialResolve]]
+[[Grab what you can|MidLoot]]
+
+:: PathCautious
+Patience becomes weapon — every shadow in mayor's clocktower might be Tick-Tock Union.
+
+[[Study the patterns|TrialInsight]]
+[[Set a careful trap|MidTrap]]
+
+:: PathSocial
+Words and debts matter; Brass Yard Precinct watches how you treat strangers.
+
+[[Parley with Brass|MidParley]]
+[[Leak a rumor to Tick-Tock|MidRumor]]
+
+:: RisingStakes
+Your winding key may be the key — or the bait — in a struggle that will reshape gear alley.
+
+[[Confront the rival faction|ClashRivals]]
+[[Appeal to your faction|AppealFaction]]
+
+:: TrialInsight
+You test your **Insight** against Tick-Tock Union at mayor's clocktower.
+
+<<if $Insight gte 2>>Success — you deduce with confidence.
+<<set $Insight to $Insight + 1>>
+<<else>>Strain shows; you lose ground.
+<<set $Health to $Health - 1>>
+<</if>>
+
+[[Voice the truth|ConsequenceInsight]]
+[[Stay silent|MidRecovery]]
+
+:: TrialResolve
+You test your **Resolve** against Tick-Tock Union at mayor's clocktower.
+
+<<if $Resolve gte 3>>Success — you deduce with confidence.
+<<set $Resolve to $Resolve + 1>>
+<<else>>Strain shows; you lose ground.
+<<set $Health to $Health - 1>>
+<</if>>
+
+[[Push through|ConsequenceResolve]]
+[[Fall back|MidRecovery]]
+

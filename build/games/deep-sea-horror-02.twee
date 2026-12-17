@@ -1,0 +1,239 @@
+:: StoryTitle
+Glass Horror Circuit
+
+:: StoryData
+{
+  "ifid": "1CF68C15-7E90-4E24-869D-F09BA1C637C4",
+  "format": "SugarCube",
+  "format-version": "2.30.0",
+  "start": "Start",
+  "tag-colors": {},
+  "zoom": 1
+}
+
+:: StoryStylesheet
+body { background: #020810; color: #b8d4ce; }
+#story-caption { color: #3dffa8; border-color: #3dffa8; }
+a { color: #3dffa8; }
+a:hover { color: #8b0000; }
+.tw-stats { border: 1px solid #3dffa8; padding: 0.5em; margin-bottom: 1em; }
+.passage { max-width: 40em; line-height: 1.6; }
+
+:: StoryJavaScript
+window.EndlessEngine = window.EndlessEngine || {};
+Setup.endlessEncounters = ["hull groan", "impossible sonar", "flooded corridor", "cult whisper"];
+Setup.endlessItems = ["pressure suit patch", "biolume flare", "hydrophone tape", "saline injector"];
+Setup.endlessSeed = 20355947;
+
+:: StoryInit[init]
+<<set $chapter to 1>>
+<<set $endlessScore to 0>>
+<<set $Resolve to 3>>
+<<set $Health to 4>>
+<<set $Insight to 2>>
+<<set $Reputation to 1>>
+<<set $inventory to ["hydrophone tape", "hydrophone tape"]>>
+<<set $endlessMode to false>>
+
+:: StoryCaption
+<div class="tw-stats">Resolve: @@#stat-Resolve;{{$Resolve}}@@ | Health: @@#stat-Health;{{$Health}}@@ | Insight: @@#stat-Insight;{{$Insight}}@@ | Reputation: @@#stat-Reputation;{{$Reputation}}@@<br>Chapter: {$chapter} | Endless: {$endlessMode ? 'ON' : 'off'}<br>Items: <<for _i range $inventory>>• _i <</for>></div>
+
+:: Start
+// Deep-Sea Horror — seed 20355947
+''Glass Horror Circuit''
+
+As a sonar tech, you stand at the edge of abandoned bathyscape, while Crew Union and The Pressure Cult circle for advantage.
+
+[[Step into the story|Awakening]]
+
+:: AppealFaction
+Crew Union offers resources — strings attached to your future choices.
+
+[[Accept their plan|ClimaxGate]]
+[[Forge your own|ClimaxGate]]
+
+:: Awakening
+Dawn breaks over abandoned bathyscape. As sonar tech, you clutch the hydrophone tape while Crew Union scouts whisper of The Pressure Cult.
+
+[[Descend boldly|PathBold]]
+[[Observe and plan|PathCautious]]
+[[Seek allies first|PathSocial]]
+
+:: ClashRivals
+The Pressure Cult strikes at abandoned bathyscape. <<set $Resolve to $Resolve + 1>> if you hold the line.
+
+[[Fight on|ClimaxGate]]
+[[Offer terms|ClimaxGate]]
+
+:: ClimaxGate
+Every path funnels here: abandoned bathyscape will remember what you do next.
+
+[[Bet everything on courage|FinalGamble]]
+[[Trade reputation for safety|FinalTrade]]
+
+:: ConsequenceInsight
+In abandoned bathyscape, you purge while factions reshape the board. The hydrophone tape hums with possibility.
+
+[[Follow the clue|RisingStakes]]
+
+:: ConsequenceResolve
+In abandoned bathyscape, you purge while factions reshape the board. The hydrophone tape hums with possibility.
+
+[[Continue toward the heart|RisingStakes]]
+
+:: EndingBittersweet
+''Bittersweet''
+
+You surface alive, but the recordings will never be believed.
+
+<<set $Insight to $Insight + 1>>
+
+[[Enter Endless Horizon mode|EnterEndless]]
+[[Rest — close this chapter|Start]]
+
+:: EndingFall
+''Collapse''
+
+Hull integrity fails; the dark claims the whole watch.
+
+<<set $Health to 0>>
+
+[[Enter Endless Horizon mode|EnterEndless]]
+[[Rest — close this chapter|Start]]
+
+:: EndingTriumph
+''Victory''
+
+The hatch seals; something vast recedes into the trench.
+
+<<set $Reputation to $Reputation + 2>>
+
+[[Enter Endless Horizon mode|EnterEndless]]
+[[Rest — close this chapter|Start]]
+
+:: EndlessAftermath
+<<if $lastEndlessHealthDelta lt 0>>You stagger, counting the cost of <<print $lastEncounter>>.
+<<else>>You savor a hard-won beat after <<print $lastEncounter>>.
+<</if>>
+Loot tally: <<print $endlessScore>> | Stakes rise with chapter <<print $chapter>>.
+
+[[Another encounter awaits|EndlessEncounter]]
+[[Pause — return to title arc|Start]]
+
+:: EndlessEncounter
+<<silently>>
+<<set $chapter to $chapter + 1>>
+<<set _idx to random(0, Setup.endlessEncounters.length - 1)>>
+<<set $lastEncounter to Setup.endlessEncounters[_idx]>>
+<<set _loot to random(1, 3)>>
+<<set $endlessScore to $endlessScore + _loot>>
+<<set _risk to random(0, 2)>>
+<<if _risk eq 0>><<set $Health to $Health - 1>><<set $lastEndlessHealthDelta to -1>>
+<<else>><<set $Resolve to $Resolve + 1>><<set $lastEndlessHealthDelta to 1>><</if>>
+<<if random(0,1) eq 1>><<set $inventory to $inventory.concat([Setup.endlessItems[random(0, Setup.endlessItems.length - 1)]])>><</if>>
+<</silently>>
+''Chapter <<print $chapter>> — Endless Horizon''
+
+Procedural tide: **<<print $lastEncounter>>** unfolds across abandoned bathyscape. You purge because stopping is not in the Deep-Sea Horror charter.
+
+[[Continue the horizon|EndlessAftermath]]
+
+:: EnterEndless
+<<set $endlessMode to true>>
+''Endless Horizon'' opens: procedural chapters stitched from Deep-Sea Horror folklore — descend, listen, seal without final credits.
+
+[[Begin the endless chapter|EndlessEncounter]]
+
+:: FinalGamble
+<<silently>>
+<<set _score to $Resolve + $Health + $Insight + $Reputation>>
+<</silently>>
+The moment crystallizes in <<print 'abandoned bathyscape'>>.
+
+<<if _score gte 10>>[[Triumph|EndingTriumph]]
+<<elseif _score gte 6>>[[Bittersweet close|EndingBittersweet]]
+<<else>>[[Fall|EndingFall]]<</if>>
+
+:: FinalTrade
+<<silently>>
+<<set _score to $Resolve + $Health + $Insight + $Reputation>>
+<</silently>>
+The moment crystallizes in <<print 'abandoned bathyscape'>>.
+
+<<if _score gte 10>>[[Triumph|EndingTriumph]]
+<<elseif _score gte 6>>[[Bittersweet close|EndingBittersweet]]
+<<else>>[[Fall|EndingFall]]<</if>>
+
+:: MidLoot
+Hidden caches reveal trade goods — you tuck one beside the hydrophone tape.
+
+[[Move on|RisingStakes]]
+
+:: MidParley
+Negotiators from Crew Union demand proof you still serve the common cause.
+
+[[Seal the deal|RisingStakes]]
+
+:: MidRecovery
+You bind wounds and recalibrate plans beneath abandoned bathyscape's looming architecture.
+
+[[Regroup|RisingStakes]]
+
+:: MidRumor
+You seed gossip about The Pressure Cult; <<set $Reputation to $Reputation + 1>> if it sticks.
+
+[[Watch fallout|RisingStakes]]
+
+:: MidTrap
+A snare meant for The Pressure Cult might also catch innocents. <<set $Insight to $Insight + 1>>
+
+[[Spring it|RisingStakes]]
+
+:: PathBold
+You choose speed over safety, ready to seal through the abandoned bathyscape.
+
+[[Press the advantage|TrialResolve]]
+[[Grab what you can|MidLoot]]
+
+:: PathCautious
+Patience becomes weapon — every shadow in abandoned bathyscape might be The Pressure Cult.
+
+[[Study the patterns|TrialInsight]]
+[[Set a careful trap|MidTrap]]
+
+:: PathSocial
+Words and debts matter; Crew Union watches how you treat strangers.
+
+[[Parley with Crew|MidParley]]
+[[Leak a rumor to The|MidRumor]]
+
+:: RisingStakes
+Your saline injector may be the key — or the bait — in a struggle that will reshape abandoned bathyscape.
+
+[[Confront the rival faction|ClashRivals]]
+[[Appeal to your faction|AppealFaction]]
+
+:: TrialInsight
+You test your **Insight** against The Pressure Cult at abandoned bathyscape.
+
+<<if $Insight gte 2>>Success — you descend with confidence.
+<<set $Insight to $Insight + 1>>
+<<else>>Strain shows; you lose ground.
+<<set $Health to $Health - 1>>
+<</if>>
+
+[[Voice the truth|ConsequenceInsight]]
+[[Stay silent|MidRecovery]]
+
+:: TrialResolve
+You test your **Resolve** against The Pressure Cult at abandoned bathyscape.
+
+<<if $Resolve gte 3>>Success — you descend with confidence.
+<<set $Resolve to $Resolve + 1>>
+<<else>>Strain shows; you lose ground.
+<<set $Health to $Health - 1>>
+<</if>>
+
+[[Push through|ConsequenceResolve]]
+[[Fall back|MidRecovery]]
+

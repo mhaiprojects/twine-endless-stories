@@ -1,0 +1,239 @@
+:: StoryTitle
+Glass Street-Racing Crown
+
+:: StoryData
+{
+  "ifid": "CD1A52B8-D517-43E0-887A-472E02E1F80C",
+  "format": "SugarCube",
+  "format-version": "2.30.0",
+  "start": "Start",
+  "tag-colors": {},
+  "zoom": 1
+}
+
+:: StoryStylesheet
+body { background: #0f0f23; color: #00ffff; }
+#story-caption { color: #ff00ff; border-color: #ff00ff; }
+a { color: #ff00ff; }
+a:hover { color: #ffff00; }
+.tw-stats { border: 1px solid #ff00ff; padding: 0.5em; margin-bottom: 1em; }
+.passage { max-width: 40em; line-height: 1.6; }
+
+:: StoryJavaScript
+window.EndlessEngine = window.EndlessEngine || {};
+Setup.endlessEncounters = ["rival racer", "corp rigged lights", "roadblock", "engine overheat"];
+Setup.endlessItems = ["nitro cell", "holo map", "traction grip", "bribe chip"];
+Setup.endlessSeed = 21926882;
+
+:: StoryInit[init]
+<<set $chapter to 1>>
+<<set $endlessScore to 0>>
+<<set $Resolve to 3>>
+<<set $Health to 4>>
+<<set $Insight to 2>>
+<<set $Reputation to 1>>
+<<set $inventory to ["traction grip", "nitro cell"]>>
+<<set $endlessMode to false>>
+
+:: StoryCaption
+<div class="tw-stats">Resolve: @@#stat-Resolve;{{$Resolve}}@@ | Health: @@#stat-Health;{{$Health}}@@ | Insight: @@#stat-Insight;{{$Insight}}@@ | Reputation: @@#stat-Reputation;{{$Reputation}}@@<br>Chapter: {$chapter} | Endless: {$endlessMode ? 'ON' : 'off'}<br>Items: <<for _i range $inventory>>• _i <</for>></div>
+
+:: Start
+// Neon Street-Racing — seed 21926882
+''Glass Street-Racing Crown''
+
+As a turbo mechanic, you stand at the edge of sponsor penthouse, while Neon Circuit and Corp Sponsors circle for advantage.
+
+[[Step into the story|Awakening]]
+
+:: AppealFaction
+Neon Circuit offers resources — strings attached to your future choices.
+
+[[Accept their plan|ClimaxGate]]
+[[Forge your own|ClimaxGate]]
+
+:: Awakening
+Dawn breaks over sponsor penthouse. As turbo mechanic, you clutch the traction grip while Neon Circuit scouts whisper of Corp Sponsors.
+
+[[Boost boldly|PathBold]]
+[[Observe and plan|PathCautious]]
+[[Seek allies first|PathSocial]]
+
+:: ClashRivals
+Corp Sponsors strikes at sponsor penthouse. <<set $Resolve to $Resolve + 1>> if you hold the line.
+
+[[Fight on|ClimaxGate]]
+[[Offer terms|ClimaxGate]]
+
+:: ClimaxGate
+Every path funnels here: sponsor penthouse will remember what you do next.
+
+[[Bet everything on courage|FinalGamble]]
+[[Trade reputation for safety|FinalTrade]]
+
+:: ConsequenceInsight
+In sponsor penthouse, you wager while factions reshape the board. The traction grip hums with possibility.
+
+[[Follow the clue|RisingStakes]]
+
+:: ConsequenceResolve
+In sponsor penthouse, you wager while factions reshape the board. The traction grip hums with possibility.
+
+[[Continue toward the heart|RisingStakes]]
+
+:: EndingBittersweet
+''Bittersweet''
+
+Victory lane, but corp contracts own your future races.
+
+<<set $Insight to $Insight + 1>>
+
+[[Enter Endless Horizon mode|EnterEndless]]
+[[Rest — close this chapter|Start]]
+
+:: EndingFall
+''Collapse''
+
+Crash at the final turn; sponsors liquidate your garage.
+
+<<set $Health to 0>>
+
+[[Enter Endless Horizon mode|EnterEndless]]
+[[Rest — close this chapter|Start]]
+
+:: EndingTriumph
+''Victory''
+
+You win the circuit crown and buy your crew's freedom.
+
+<<set $Reputation to $Reputation + 2>>
+
+[[Enter Endless Horizon mode|EnterEndless]]
+[[Rest — close this chapter|Start]]
+
+:: EndlessAftermath
+<<if $lastEndlessHealthDelta lt 0>>You stagger, counting the cost of <<print $lastEncounter>>.
+<<else>>You savor a hard-won beat after <<print $lastEncounter>>.
+<</if>>
+Loot tally: <<print $endlessScore>> | Stakes rise with chapter <<print $chapter>>.
+
+[[Another encounter awaits|EndlessEncounter]]
+[[Pause — return to title arc|Start]]
+
+:: EndlessEncounter
+<<silently>>
+<<set $chapter to $chapter + 1>>
+<<set _idx to random(0, Setup.endlessEncounters.length - 1)>>
+<<set $lastEncounter to Setup.endlessEncounters[_idx]>>
+<<set _loot to random(1, 3)>>
+<<set $endlessScore to $endlessScore + _loot>>
+<<set _risk to random(0, 2)>>
+<<if _risk eq 0>><<set $Health to $Health - 1>><<set $lastEndlessHealthDelta to -1>>
+<<else>><<set $Resolve to $Resolve + 1>><<set $lastEndlessHealthDelta to 1>><</if>>
+<<if random(0,1) eq 1>><<set $inventory to $inventory.concat([Setup.endlessItems[random(0, Setup.endlessItems.length - 1)]])>><</if>>
+<</silently>>
+''Chapter <<print $chapter>> — Endless Horizon''
+
+Procedural tide: **<<print $lastEncounter>>** unfolds across undercity tunnel. You wager because stopping is not in the Neon Street-Racing charter.
+
+[[Continue the horizon|EndlessAftermath]]
+
+:: EnterEndless
+<<set $endlessMode to true>>
+''Endless Horizon'' opens: procedural chapters stitched from Neon Street-Racing folklore — boost, drift, hack traffic without final credits.
+
+[[Begin the endless chapter|EndlessEncounter]]
+
+:: FinalGamble
+<<silently>>
+<<set _score to $Resolve + $Health + $Insight + $Reputation>>
+<</silently>>
+The moment crystallizes in <<print 'sponsor penthouse'>>.
+
+<<if _score gte 10>>[[Triumph|EndingTriumph]]
+<<elseif _score gte 6>>[[Bittersweet close|EndingBittersweet]]
+<<else>>[[Fall|EndingFall]]<</if>>
+
+:: FinalTrade
+<<silently>>
+<<set _score to $Resolve + $Health + $Insight + $Reputation>>
+<</silently>>
+The moment crystallizes in <<print 'sponsor penthouse'>>.
+
+<<if _score gte 10>>[[Triumph|EndingTriumph]]
+<<elseif _score gte 6>>[[Bittersweet close|EndingBittersweet]]
+<<else>>[[Fall|EndingFall]]<</if>>
+
+:: MidLoot
+Hidden caches reveal trade goods — you tuck one beside the traction grip.
+
+[[Move on|RisingStakes]]
+
+:: MidParley
+Negotiators from Neon Circuit demand proof you still serve the common cause.
+
+[[Seal the deal|RisingStakes]]
+
+:: MidRecovery
+You bind wounds and recalibrate plans beneath sponsor penthouse's looming architecture.
+
+[[Regroup|RisingStakes]]
+
+:: MidRumor
+You seed gossip about Corp Sponsors; <<set $Reputation to $Reputation + 1>> if it sticks.
+
+[[Watch fallout|RisingStakes]]
+
+:: MidTrap
+A snare meant for Corp Sponsors might also catch innocents. <<set $Insight to $Insight + 1>>
+
+[[Spring it|RisingStakes]]
+
+:: PathBold
+You choose speed over safety, ready to hack traffic through the sponsor penthouse.
+
+[[Press the advantage|TrialResolve]]
+[[Grab what you can|MidLoot]]
+
+:: PathCautious
+Patience becomes weapon — every shadow in sponsor penthouse might be Corp Sponsors.
+
+[[Study the patterns|TrialInsight]]
+[[Set a careful trap|MidTrap]]
+
+:: PathSocial
+Words and debts matter; Neon Circuit watches how you treat strangers.
+
+[[Parley with Neon|MidParley]]
+[[Leak a rumor to Corp|MidRumor]]
+
+:: RisingStakes
+Your nitro cell may be the key — or the bait — in a struggle that will reshape undercity tunnel.
+
+[[Confront the rival faction|ClashRivals]]
+[[Appeal to your faction|AppealFaction]]
+
+:: TrialInsight
+You test your **Insight** against Corp Sponsors at sponsor penthouse.
+
+<<if $Insight gte 2>>Success — you boost with confidence.
+<<set $Insight to $Insight + 1>>
+<<else>>Strain shows; you lose ground.
+<<set $Health to $Health - 1>>
+<</if>>
+
+[[Voice the truth|ConsequenceInsight]]
+[[Stay silent|MidRecovery]]
+
+:: TrialResolve
+You test your **Resolve** against Corp Sponsors at sponsor penthouse.
+
+<<if $Resolve gte 3>>Success — you boost with confidence.
+<<set $Resolve to $Resolve + 1>>
+<<else>>Strain shows; you lose ground.
+<<set $Health to $Health - 1>>
+<</if>>
+
+[[Push through|ConsequenceResolve]]
+[[Fall back|MidRecovery]]
+

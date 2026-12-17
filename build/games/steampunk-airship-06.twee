@@ -1,0 +1,239 @@
+:: StoryTitle
+Cipher of Airship Harbor
+
+:: StoryData
+{
+  "ifid": "C97666C8-6EC1-44B9-9BFE-1A902282BCC2",
+  "format": "SugarCube",
+  "format-version": "2.30.0",
+  "start": "Start",
+  "tag-colors": {},
+  "zoom": 1
+}
+
+:: StoryStylesheet
+body { background: #1e1408; color: #f4e4bc; }
+#story-caption { color: #b87333; border-color: #b87333; }
+a { color: #b87333; }
+a:hover { color: #5c1a1a; }
+.tw-stats { border: 1px solid #b87333; padding: 0.5em; margin-bottom: 1em; }
+.passage { max-width: 40em; line-height: 1.6; }
+
+:: StoryJavaScript
+window.EndlessEngine = window.EndlessEngine || {};
+Setup.endlessEncounters = ["sky pirate", "pressure leak", "mutinous mate", "storm front"];
+Setup.endlessItems = ["brass compass", "ether valve", "leather flight map", "steam wrench"];
+Setup.endlessSeed = 20774863;
+
+:: StoryInit[init]
+<<set $chapter to 1>>
+<<set $endlessScore to 0>>
+<<set $Resolve to 3>>
+<<set $Health to 4>>
+<<set $Insight to 2>>
+<<set $Reputation to 1>>
+<<set $inventory to ["ether valve", "steam wrench"]>>
+<<set $endlessMode to false>>
+
+:: StoryCaption
+<div class="tw-stats">Resolve: @@#stat-Resolve;{{$Resolve}}@@ | Health: @@#stat-Health;{{$Health}}@@ | Insight: @@#stat-Insight;{{$Insight}}@@ | Reputation: @@#stat-Reputation;{{$Reputation}}@@<br>Chapter: {$chapter} | Endless: {$endlessMode ? 'ON' : 'off'}<br>Items: <<for _i range $inventory>>• _i <</for>></div>
+
+:: Start
+// Steampunk Airship — seed 20774863
+''Cipher of Airship Harbor''
+
+As a balloon captain, you stand at the edge of floating drydock, while Free Trader League and Imperial Skynavy circle for advantage.
+
+[[Step into the story|Awakening]]
+
+:: AppealFaction
+Free Trader League offers resources — strings attached to your future choices.
+
+[[Accept their plan|ClimaxGate]]
+[[Forge your own|ClimaxGate]]
+
+:: Awakening
+Dawn breaks over cloud reef. As balloon captain, you clutch the ether valve while Free Trader League scouts whisper of Imperial Skynavy.
+
+[[Trim sail boldly|PathBold]]
+[[Observe and plan|PathCautious]]
+[[Seek allies first|PathSocial]]
+
+:: ClashRivals
+Imperial Skynavy strikes at cloud reef. <<set $Resolve to $Resolve + 1>> if you hold the line.
+
+[[Fight on|ClimaxGate]]
+[[Offer terms|ClimaxGate]]
+
+:: ClimaxGate
+Every path funnels here: cloud reef will remember what you do next.
+
+[[Bet everything on courage|FinalGamble]]
+[[Trade reputation for safety|FinalTrade]]
+
+:: ConsequenceInsight
+In cloud reef, you board while factions reshape the board. The ether valve hums with possibility.
+
+[[Follow the clue|RisingStakes]]
+
+:: ConsequenceResolve
+In cloud reef, you board while factions reshape the board. The ether valve hums with possibility.
+
+[[Continue toward the heart|RisingStakes]]
+
+:: EndingBittersweet
+''Bittersweet''
+
+Safe harbor, but the Brass Brotherhood owns your debt.
+
+<<set $Insight to $Insight + 1>>
+
+[[Enter Endless Horizon mode|EnterEndless]]
+[[Rest — close this chapter|Start]]
+
+:: EndingFall
+''Collapse''
+
+Ballast ruptures; the ship drifts into the lightning front.
+
+<<set $Health to 0>>
+
+[[Enter Endless Horizon mode|EnterEndless]]
+[[Rest — close this chapter|Start]]
+
+:: EndingTriumph
+''Victory''
+
+Your airship claims the trade wind crown.
+
+<<set $Reputation to $Reputation + 2>>
+
+[[Enter Endless Horizon mode|EnterEndless]]
+[[Rest — close this chapter|Start]]
+
+:: EndlessAftermath
+<<if $lastEndlessHealthDelta lt 0>>You stagger, counting the cost of <<print $lastEncounter>>.
+<<else>>You savor a hard-won beat after <<print $lastEncounter>>.
+<</if>>
+Loot tally: <<print $endlessScore>> | Stakes rise with chapter <<print $chapter>>.
+
+[[Another encounter awaits|EndlessEncounter]]
+[[Pause — return to title arc|Start]]
+
+:: EndlessEncounter
+<<silently>>
+<<set $chapter to $chapter + 1>>
+<<set _idx to random(0, Setup.endlessEncounters.length - 1)>>
+<<set $lastEncounter to Setup.endlessEncounters[_idx]>>
+<<set _loot to random(1, 3)>>
+<<set $endlessScore to $endlessScore + _loot>>
+<<set _risk to random(0, 2)>>
+<<if _risk eq 0>><<set $Health to $Health - 1>><<set $lastEndlessHealthDelta to -1>>
+<<else>><<set $Resolve to $Resolve + 1>><<set $lastEndlessHealthDelta to 1>><</if>>
+<<if random(0,1) eq 1>><<set $inventory to $inventory.concat([Setup.endlessItems[random(0, Setup.endlessItems.length - 1)]])>><</if>>
+<</silently>>
+''Chapter <<print $chapter>> — Endless Horizon''
+
+Procedural tide: **<<print $lastEncounter>>** unfolds across floating drydock. You board because stopping is not in the Steampunk Airship charter.
+
+[[Continue the horizon|EndlessAftermath]]
+
+:: EnterEndless
+<<set $endlessMode to true>>
+''Endless Horizon'' opens: procedural chapters stitched from Steampunk Airship folklore — trim sail, stoke, navigate without final credits.
+
+[[Begin the endless chapter|EndlessEncounter]]
+
+:: FinalGamble
+<<silently>>
+<<set _score to $Resolve + $Health + $Insight + $Reputation>>
+<</silently>>
+The moment crystallizes in <<print 'cloud reef'>>.
+
+<<if _score gte 10>>[[Triumph|EndingTriumph]]
+<<elseif _score gte 6>>[[Bittersweet close|EndingBittersweet]]
+<<else>>[[Fall|EndingFall]]<</if>>
+
+:: FinalTrade
+<<silently>>
+<<set _score to $Resolve + $Health + $Insight + $Reputation>>
+<</silently>>
+The moment crystallizes in <<print 'cloud reef'>>.
+
+<<if _score gte 10>>[[Triumph|EndingTriumph]]
+<<elseif _score gte 6>>[[Bittersweet close|EndingBittersweet]]
+<<else>>[[Fall|EndingFall]]<</if>>
+
+:: MidLoot
+Hidden caches reveal trade goods — you tuck one beside the ether valve.
+
+[[Move on|RisingStakes]]
+
+:: MidParley
+Negotiators from Free Trader League demand proof you still serve the common cause.
+
+[[Seal the deal|RisingStakes]]
+
+:: MidRecovery
+You bind wounds and recalibrate plans beneath cloud reef's looming architecture.
+
+[[Regroup|RisingStakes]]
+
+:: MidRumor
+You seed gossip about Imperial Skynavy; <<set $Reputation to $Reputation + 1>> if it sticks.
+
+[[Watch fallout|RisingStakes]]
+
+:: MidTrap
+A snare meant for Imperial Skynavy might also catch innocents. <<set $Insight to $Insight + 1>>
+
+[[Spring it|RisingStakes]]
+
+:: PathBold
+You choose speed over safety, ready to navigate through the cloud reef.
+
+[[Press the advantage|TrialResolve]]
+[[Grab what you can|MidLoot]]
+
+:: PathCautious
+Patience becomes weapon — every shadow in cloud reef might be Imperial Skynavy.
+
+[[Study the patterns|TrialInsight]]
+[[Set a careful trap|MidTrap]]
+
+:: PathSocial
+Words and debts matter; Free Trader League watches how you treat strangers.
+
+[[Parley with Free|MidParley]]
+[[Leak a rumor to Imperial|MidRumor]]
+
+:: RisingStakes
+Your brass compass may be the key — or the bait — in a struggle that will reshape cloud reef.
+
+[[Confront the rival faction|ClashRivals]]
+[[Appeal to your faction|AppealFaction]]
+
+:: TrialInsight
+You test your **Insight** against Imperial Skynavy at cloud reef.
+
+<<if $Insight gte 2>>Success — you trim sail with confidence.
+<<set $Insight to $Insight + 1>>
+<<else>>Strain shows; you lose ground.
+<<set $Health to $Health - 1>>
+<</if>>
+
+[[Voice the truth|ConsequenceInsight]]
+[[Stay silent|MidRecovery]]
+
+:: TrialResolve
+You test your **Resolve** against Imperial Skynavy at cloud reef.
+
+<<if $Resolve gte 3>>Success — you trim sail with confidence.
+<<set $Resolve to $Resolve + 1>>
+<<else>>Strain shows; you lose ground.
+<<set $Health to $Health - 1>>
+<</if>>
+
+[[Push through|ConsequenceResolve]]
+[[Fall back|MidRecovery]]
+

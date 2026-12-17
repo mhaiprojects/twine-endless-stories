@@ -1,0 +1,239 @@
+:: StoryTitle
+The Last Mystery Horizon
+
+:: StoryData
+{
+  "ifid": "C108F2B4-006C-469A-8A05-D16A4ED34570",
+  "format": "SugarCube",
+  "format-version": "2.30.0",
+  "start": "Start",
+  "tag-colors": {},
+  "zoom": 1
+}
+
+:: StoryStylesheet
+body { background: #2a1f1a; color: #f5ebe0; }
+#story-caption { color: #d4a574; border-color: #d4a574; }
+a { color: #d4a574; }
+a:hover { color: #9c4b5c; }
+.tw-stats { border: 1px solid #d4a574; padding: 0.5em; margin-bottom: 1em; }
+.passage { max-width: 40em; line-height: 1.6; }
+
+:: StoryJavaScript
+window.EndlessEngine = window.EndlessEngine || {};
+Setup.endlessEncounters = ["odd receipt", "misplaced key", "anonymous note", "gossip knot"];
+Setup.endlessItems = ["jasmine pearl tin", "cipher cup", "ledger ribbon", "lavender sachet"];
+Setup.endlessSeed = 20460676;
+
+:: StoryInit[init]
+<<set $chapter to 1>>
+<<set $endlessScore to 0>>
+<<set $Resolve to 3>>
+<<set $Health to 4>>
+<<set $Insight to 2>>
+<<set $Reputation to 1>>
+<<set $inventory to ["ledger ribbon", "lavender sachet"]>>
+<<set $endlessMode to false>>
+
+:: StoryCaption
+<div class="tw-stats">Resolve: @@#stat-Resolve;{{$Resolve}}@@ | Health: @@#stat-Health;{{$Health}}@@ | Insight: @@#stat-Insight;{{$Insight}}@@ | Reputation: @@#stat-Reputation;{{$Reputation}}@@<br>Chapter: {$chapter} | Endless: {$endlessMode ? 'ON' : 'off'}<br>Items: <<for _i range $inventory>>• _i <</for>></div>
+
+:: Start
+// Cozy Tea-Shop Mystery — seed 20460676
+''The Last Mystery Horizon''
+
+As a letterpress poet, you stand at the edge of rain-slick lane, while Whispering Garden Club and Regulars Circle circle for advantage.
+
+[[Step into the story|Awakening]]
+
+:: AppealFaction
+Whispering Garden Club offers resources — strings attached to your future choices.
+
+[[Accept their plan|ClimaxGate]]
+[[Forge your own|ClimaxGate]]
+
+:: Awakening
+Dawn breaks over mismatched parlor. As letterpress poet, you clutch the ledger ribbon while Whispering Garden Club scouts whisper of Regulars Circle.
+
+[[Steep boldly|PathBold]]
+[[Observe and plan|PathCautious]]
+[[Seek allies first|PathSocial]]
+
+:: ClashRivals
+Regulars Circle strikes at mismatched parlor. <<set $Resolve to $Resolve + 1>> if you hold the line.
+
+[[Fight on|ClimaxGate]]
+[[Offer terms|ClimaxGate]]
+
+:: ClimaxGate
+Every path funnels here: mismatched parlor will remember what you do next.
+
+[[Bet everything on courage|FinalGamble]]
+[[Trade reputation for safety|FinalTrade]]
+
+:: ConsequenceInsight
+In mismatched parlor, you invite while factions reshape the board. The ledger ribbon hums with possibility.
+
+[[Follow the clue|RisingStakes]]
+
+:: ConsequenceResolve
+In mismatched parlor, you invite while factions reshape the board. The ledger ribbon hums with possibility.
+
+[[Continue toward the heart|RisingStakes]]
+
+:: EndingBittersweet
+''Bittersweet''
+
+Mystery solved, but a cherished regular moves away.
+
+<<set $Insight to $Insight + 1>>
+
+[[Enter Endless Horizon mode|EnterEndless]]
+[[Rest — close this chapter|Start]]
+
+:: EndingFall
+''Collapse''
+
+Gossip spirals; the shop loses its warmth and foot traffic.
+
+<<set $Health to 0>>
+
+[[Enter Endless Horizon mode|EnterEndless]]
+[[Rest — close this chapter|Start]]
+
+:: EndingTriumph
+''Victory''
+
+The thief confesses over chamomile; harmony returns to the block.
+
+<<set $Reputation to $Reputation + 2>>
+
+[[Enter Endless Horizon mode|EnterEndless]]
+[[Rest — close this chapter|Start]]
+
+:: EndlessAftermath
+<<if $lastEndlessHealthDelta lt 0>>You stagger, counting the cost of <<print $lastEncounter>>.
+<<else>>You savor a hard-won beat after <<print $lastEncounter>>.
+<</if>>
+Loot tally: <<print $endlessScore>> | Stakes rise with chapter <<print $chapter>>.
+
+[[Another encounter awaits|EndlessEncounter]]
+[[Pause — return to title arc|Start]]
+
+:: EndlessEncounter
+<<silently>>
+<<set $chapter to $chapter + 1>>
+<<set _idx to random(0, Setup.endlessEncounters.length - 1)>>
+<<set $lastEncounter to Setup.endlessEncounters[_idx]>>
+<<set _loot to random(1, 3)>>
+<<set $endlessScore to $endlessScore + _loot>>
+<<set _risk to random(0, 2)>>
+<<if _risk eq 0>><<set $Health to $Health - 1>><<set $lastEndlessHealthDelta to -1>>
+<<else>><<set $Resolve to $Resolve + 1>><<set $lastEndlessHealthDelta to 1>><</if>>
+<<if random(0,1) eq 1>><<set $inventory to $inventory.concat([Setup.endlessItems[random(0, Setup.endlessItems.length - 1)]])>><</if>>
+<</silently>>
+''Chapter <<print $chapter>> — Endless Horizon''
+
+Procedural tide: **<<print $lastEncounter>>** unfolds across herb drying attic. You invite because stopping is not in the Cozy Tea-Shop Mystery charter.
+
+[[Continue the horizon|EndlessAftermath]]
+
+:: EnterEndless
+<<set $endlessMode to true>>
+''Endless Horizon'' opens: procedural chapters stitched from Cozy Tea-Shop Mystery folklore — steep, listen, compare without final credits.
+
+[[Begin the endless chapter|EndlessEncounter]]
+
+:: FinalGamble
+<<silently>>
+<<set _score to $Resolve + $Health + $Insight + $Reputation>>
+<</silently>>
+The moment crystallizes in <<print 'mismatched parlor'>>.
+
+<<if _score gte 10>>[[Triumph|EndingTriumph]]
+<<elseif _score gte 6>>[[Bittersweet close|EndingBittersweet]]
+<<else>>[[Fall|EndingFall]]<</if>>
+
+:: FinalTrade
+<<silently>>
+<<set _score to $Resolve + $Health + $Insight + $Reputation>>
+<</silently>>
+The moment crystallizes in <<print 'mismatched parlor'>>.
+
+<<if _score gte 10>>[[Triumph|EndingTriumph]]
+<<elseif _score gte 6>>[[Bittersweet close|EndingBittersweet]]
+<<else>>[[Fall|EndingFall]]<</if>>
+
+:: MidLoot
+Hidden caches reveal trade goods — you tuck one beside the ledger ribbon.
+
+[[Move on|RisingStakes]]
+
+:: MidParley
+Negotiators from Whispering Garden Club demand proof you still serve the common cause.
+
+[[Seal the deal|RisingStakes]]
+
+:: MidRecovery
+You bind wounds and recalibrate plans beneath mismatched parlor's looming architecture.
+
+[[Regroup|RisingStakes]]
+
+:: MidRumor
+You seed gossip about Regulars Circle; <<set $Reputation to $Reputation + 1>> if it sticks.
+
+[[Watch fallout|RisingStakes]]
+
+:: MidTrap
+A snare meant for Regulars Circle might also catch innocents. <<set $Insight to $Insight + 1>>
+
+[[Spring it|RisingStakes]]
+
+:: PathBold
+You choose speed over safety, ready to compare through the mismatched parlor.
+
+[[Press the advantage|TrialResolve]]
+[[Grab what you can|MidLoot]]
+
+:: PathCautious
+Patience becomes weapon — every shadow in mismatched parlor might be Regulars Circle.
+
+[[Study the patterns|TrialInsight]]
+[[Set a careful trap|MidTrap]]
+
+:: PathSocial
+Words and debts matter; Whispering Garden Club watches how you treat strangers.
+
+[[Parley with Whispering|MidParley]]
+[[Leak a rumor to Regulars|MidRumor]]
+
+:: RisingStakes
+Your ledger ribbon may be the key — or the bait — in a struggle that will reshape mismatched parlor.
+
+[[Confront the rival faction|ClashRivals]]
+[[Appeal to your faction|AppealFaction]]
+
+:: TrialInsight
+You test your **Insight** against Regulars Circle at mismatched parlor.
+
+<<if $Insight gte 2>>Success — you steep with confidence.
+<<set $Insight to $Insight + 1>>
+<<else>>Strain shows; you lose ground.
+<<set $Health to $Health - 1>>
+<</if>>
+
+[[Voice the truth|ConsequenceInsight]]
+[[Stay silent|MidRecovery]]
+
+:: TrialResolve
+You test your **Resolve** against Regulars Circle at mismatched parlor.
+
+<<if $Resolve gte 3>>Success — you steep with confidence.
+<<set $Resolve to $Resolve + 1>>
+<<else>>Strain shows; you lose ground.
+<<set $Health to $Health - 1>>
+<</if>>
+
+[[Push through|ConsequenceResolve]]
+[[Fall back|MidRecovery]]
+
