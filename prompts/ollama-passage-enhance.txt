@@ -1,0 +1,10 @@
+Rewrite the following Twine passage blurb in exactly two vivid sentences.
+Stay in the given genre tone. Do not add choices, links, or SugarCube macros.
+Genre: {{genre_name}}
+Passage: {{passage_name}}
+Seed: {{seed}}
+
+Original:
+{{text}}
+
+Enhanced:
