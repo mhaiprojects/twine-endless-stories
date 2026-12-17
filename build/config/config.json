@@ -1,0 +1,31 @@
+{
+  "story_format": "sugarcube-2",
+  "format_display_name": "SugarCube",
+  "tweego_path": "tools/tweego",
+  "storyformats_dir": "tools/storyformats",
+  "default_output_dir": "build/games",
+  "min_passages": 18,
+  "target_passages": 22,
+  "max_passage_depth": 12,
+  "stats": ["Resolve", "Health", "Insight", "Reputation"],
+  "initial_stat_values": {
+    "Resolve": 3,
+    "Health": 4,
+    "Insight": 2,
+    "Reputation": 1
+  },
+  "ollama": {
+    "enabled_by_default": false,
+    "endpoint": "http://127.0.0.1:11434",
+    "model": "llama3.2",
+    "timeout_seconds": 120
+  },
+  "endless_cli": {
+    "default_interval_seconds": 30,
+    "default_max_games": null
+  },
+  "catalog": {
+    "title": "Twine Endless Stories — Games Catalog",
+    "games_per_page_hint": 20
+  }
+}
