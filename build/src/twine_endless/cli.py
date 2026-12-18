@@ -53,6 +53,13 @@ def build_parser() -> argparse.ArgumentParser:
     cat = sub.add_parser("catalog", help="Build games catalog index.html")
     cat.add_argument("--games-dir", type=str, default=None)
 
+    pages = sub.add_parser(
+        "pages",
+        help="Export docs/ for GitHub Pages from build/games HTML",
+    )
+    pages.add_argument("--games-dir", type=str, default=None)
+    pages.add_argument("--docs-dir", type=str, default=None)
+
     val = sub.add_parser("validate", help="Validate twee and HTML games")
     val.add_argument("--games-dir", type=str, default=None)
 
@@ -127,6 +134,17 @@ def cmd_catalog(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_pages(args: argparse.Namespace) -> int:
+    root = _project_root()
+    config = ConfigLoader(root).load()
+    games_dir = Path(args.games_dir) if args.games_dir else config.resolve_path(config.default_output_dir)
+    docs_dir = Path(args.docs_dir) if args.docs_dir else root / "docs"
+    title = config.catalog.get("title", "Games Catalog")
+    path = CatalogBuilder(title).export_github_pages(games_dir, docs_dir)
+    print(f"GitHub Pages export: {path}")
+    return 0
+
+
 def cmd_validate(args: argparse.Namespace) -> int:
     root = _project_root()
     config = ConfigLoader(root).load()
@@ -148,6 +166,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_generate(args)
     if args.command == "catalog":
         return cmd_catalog(args)
+    if args.command == "pages":
+        return cmd_pages(args)
     if args.command == "validate":
         return cmd_validate(args)
     parser.print_help()

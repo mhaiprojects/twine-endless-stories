@@ -5,6 +5,8 @@ from __future__ import annotations
 import html
 import json
 import re
+import shutil
+from collections.abc import Callable
 from pathlib import Path
 
 from twine_endless.validator import StoryValidator
@@ -59,6 +61,7 @@ class CatalogBuilder:
         return {
             "title": title,
             "genre": genre,
+            "slug": twee_path.stem,
             "passage_count": passage_count,
             "description": short_desc,
             "seed": seed,
@@ -67,22 +70,69 @@ class CatalogBuilder:
             "html": html_file,
         }
 
-    def _render_html(self, entries: list[dict]) -> str:
+    def export_github_pages(self, games_dir: Path, docs_dir: Path) -> Path:
+        """Copy playable HTML into docs/ for GitHub Pages (reproducible from build/games)."""
+        games_dir = games_dir.resolve()
+        docs_dir = docs_dir.resolve()
+        games_out = docs_dir / "games"
+        games_out.mkdir(parents=True, exist_ok=True)
+
+        for path in sorted(games_dir.glob("*.html")):
+            if path.name == "index.html":
+                continue
+            shutil.copy2(path, games_out / path.name)
+
+        (docs_dir / ".nojekyll").write_text("", encoding="utf-8")
+
+        entries = []
+        for twee in sorted(games_dir.glob("*.twee")):
+            entries.append(self._read_metadata(twee))
+
+        index_path = docs_dir / "index.html"
+        index_path.write_text(
+            self._render_html(
+                entries,
+                play_href=lambda e: f"games/{e['html']}",
+                include_twee_links=False,
+                show_slug=True,
+            ),
+            encoding="utf-8",
+        )
+        return index_path
+
+    def _render_html(
+        self,
+        entries: list[dict],
+        *,
+        play_href: Callable[[dict], str] | None = None,
+        include_twee_links: bool = True,
+        show_slug: bool = False,
+    ) -> str:
+        if play_href is None:
+            play_href = lambda e: e["html"]
         cards = []
         genres = sorted({e["genre"] for e in entries})
         for i, e in enumerate(entries, start=1):
+            slug_line = ""
+            if show_slug:
+                slug_line = f'\n  <p class="slug"><code>{html.escape(e["slug"])}</code></p>'
+            twee_btn = ""
+            if include_twee_links:
+                twee_btn = (
+                    f'\n    <a class="btn src" href="{html.escape(e["twee"])}"'
+                    f'>View Source (.twee)</a>'
+                )
             cards.append(
                 f"""
 <article class="card" data-genre="{html.escape(e['genre'])}">
   <span class="num">{i:02d}</span>
   <h2>{html.escape(e['title'])}</h2>
-  <span class="badge">{html.escape(e['genre'])}</span>
+  <span class="badge">{html.escape(e['genre'])}</span>{slug_line}
   <p class="meta">{e['passage_count']} passages · seed {html.escape(str(e['seed']))}</p>
   <p class="desc">{html.escape(e['description'])}</p>
   <p class="ifid"><small>IFID: {html.escape(e['ifid'])}</small></p>
   <div class="actions">
-    <a class="btn play" href="{html.escape(e['html'])}">Play</a>
-    <a class="btn src" href="{html.escape(e['twee'])}">View Source (.twee)</a>
+    <a class="btn play" href="{html.escape(play_href(e))}">Play</a>{twee_btn}
   </div>
 </article>"""
             )
@@ -107,9 +157,11 @@ input, select {{ padding:0.5rem 0.75rem; border-radius:8px; border:1px solid #33
 .card {{ background:var(--card); border-radius:12px; padding:1rem 1.25rem; border:1px solid #2a3358; }}
 .num {{ opacity:0.5; font-size:0.85rem; }}
 .badge {{ display:inline-block; background:#2d3a66; padding:0.2rem 0.5rem; border-radius:6px; font-size:0.75rem; }}
+.slug {{ font-size:0.8rem; opacity:0.9; margin:0.35rem 0 0; }}
+.slug code {{ font-size:0.78rem; }}
 .meta {{ font-size:0.85rem; opacity:0.85; }}
 .desc {{ font-size:0.9rem; line-height:1.45; }}
-.actions {{ display:flex; gap:0.5rem; margin-top:0.75rem; }}
+.actions {{ display:flex; gap:0.5rem; margin-top:0.75rem; flex-wrap:wrap; }}
 .btn {{ text-decoration:none; padding:0.4rem 0.75rem; border-radius:8px; font-size:0.85rem; }}
 .play {{ background:var(--accent); color:#0f1220; font-weight:600; }}
 .src {{ border:1px solid #556; color:var(--text); }}
@@ -119,10 +171,10 @@ input, select {{ padding:0.5rem 0.75rem; border-radius:8px; border:1px solid #33
 <header>
 <h1>{html.escape(self.catalog_title)}</h1>
 <p>{len(entries)} playable Twine 2 games — SugarCube endless horizons</p>
-<motion.div class="toolbar">
+<div class="toolbar">
 <label>Search <input type="search" id="q" placeholder="title, genre…"></label>
 <label>Genre <select id="genre"><option value="">All</option>{genre_options}</select></label>
-</motion.div>
+</div>
 </header>
 <main class="grid" id="grid">
 {"".join(cards)}

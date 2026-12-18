@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twine Endless Stories — Games Catalog</title>
+<style>
+:root { --bg:#0f1220; --card:#1a1f35; --accent:#7c9cff; --text:#e8ecff; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
+header { padding: 2rem 1.5rem 1rem; text-align: center; }
+h1 { margin: 0 0 0.5rem; }
+.toolbar { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin:1rem 0; }
+input, select { padding:0.5rem 0.75rem; border-radius:8px; border:1px solid #334; background:#12162a; color:var(--text); }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:1rem; padding:1rem 1.5rem 3rem; max-width:1200px; margin:0 auto; }
+.card { background:var(--card); border-radius:12px; padding:1rem 1.25rem; border:1px solid #2a3358; }
+.num { opacity:0.5; font-size:0.85rem; }
+.badge { display:inline-block; background:#2d3a66; padding:0.2rem 0.5rem; border-radius:6px; font-size:0.75rem; }
+.slug { font-size:0.8rem; opacity:0.9; margin:0.35rem 0 0; }
+.slug code { font-size:0.78rem; }
+.meta { font-size:0.85rem; opacity:0.85; }
+.desc { font-size:0.9rem; line-height:1.45; }
+.actions { display:flex; gap:0.5rem; margin-top:0.75rem; flex-wrap:wrap; }
+.btn { text-decoration:none; padding:0.4rem 0.75rem; border-radius:8px; font-size:0.85rem; }
+.play { background:var(--accent); color:#0f1220; font-weight:600; }
+.src { border:1px solid #556; color:var(--text); }
+</style>
+</head>
+<body>
+<header>
+<h1>Twine Endless Stories — Games Catalog</h1>
+<p>20 playable Twine 2 games — SugarCube endless horizons</p>
+<div class="toolbar">
+<label>Search <input type="search" id="q" placeholder="title, genre…"></label>
+<label>Genre <select id="genre"><option value="">All</option><option value="Alchemist&#x27;s Guild">Alchemist&#x27;s Guild</option><option value="Arctic Expedition">Arctic Expedition</option><option value="Clockwork Detective">Clockwork Detective</option><option value="Cozy Tea-Shop Mystery">Cozy Tea-Shop Mystery</option><option value="Cyberpunk Heist">Cyberpunk Heist</option><option value="Deep-Sea Horror">Deep-Sea Horror</option><option value="Desert Caravan">Desert Caravan</option><option value="Dungeon Delve">Dungeon Delve</option><option value="Fairy-Tale Court">Fairy-Tale Court</option><option value="Haunted Lighthouse">Haunted Lighthouse</option><option value="Mythic Labyrinth">Mythic Labyrinth</option><option value="Neon Street-Racing">Neon Street-Racing</option><option value="Orbital Station Survival">Orbital Station Survival</option><option value="Philosophical Dreamscape">Philosophical Dreamscape</option><option value="Post-Apocalyptic Caravan">Post-Apocalyptic Caravan</option><option value="Space Opera">Space Opera</option><option value="Spy Thriller">Spy Thriller</option><option value="Steampunk Airship">Steampunk Airship</option><option value="Submarine Mutiny">Submarine Mutiny</option><option value="Time-Loop Noir">Time-Loop Noir</option></select></label>
+</div>
+</header>
+<main class="grid" id="grid">
+
+<article class="card" data-genre="Alchemist&#x27;s Guild">
+  <span class="num">01</span>
+  <h2>Beyond the Guild Veil</h2>
+  <span class="badge">Alchemist&#x27;s Guild</span>
+  <p class="slug"><code>alchemist-guild-14</code></p>
+  <p class="meta">28 passages · seed 21612695</p>
+  <p class="desc">Dawn breaks over trial amphitheater.</p>
+  <p class="ifid"><small>IFID: C2E5AD04-6935-4C62-8CC8-BB698578B6C7</small></p>
+  <div class="actions">
+    <a class="btn play" href="games/alchemist-guild-14.html">Play</a>
+  </div>
+</article>
+<article class="card" data-genre="Arctic Expedition">
+  <span class="num">02</span>
+  <h2>Starlit Expedition Horizon</h2>
+  <span class="badge">Arctic Expedition</span>
+  <p class="slug"><code>arctic-expedition-16</code></p>
+  <p class="meta">28 passages · seed 21822153</p>
+  <p class="desc">Dawn breaks over ice shelf camp.</p>
+  <p class="ifid"><small>IFID: EA52B075-AA48-4AE9-B33F-222736283FEC</small></p>
+  <div class="actions">
+    <a class="btn play" href="games/arctic-expedition-16.html">Play</a>
+  </div>
+</article>
+<article class="card" data-genre="Clockwork Detective">
+  <span class="num">03</span>
+  <h2>Shadows over Detective Signal</h2>
+  <span class="badge">Clockwork Detective</span>
+  <p class="slug"><code>clockwork-detective-15</code></p>
+  <p class="meta">28 passages · seed 21717424</p>
+  <p class="desc">Dawn breaks over mayor&#x27;s clocktower.</p>
+  <p class="ifid"><small>IFID: 55E8FD48-1B8A-4E63-AA0E-97914B87D8A8</small></p>
+  <div class="actions">
+    <a class="btn play" href="games/clockwork-detective-15.html">Play</a>
+  </div>
+</article>
+<article class="card" data-genre="Cozy Tea-Shop Mystery">
+  <span class="num">04</span>
+  <h2>The Last Mystery Horizon</h2>
+  <span class="badge">Cozy Tea-Shop Mystery</span>
+  <p class="slug"><code>cozy-tea-shop-03</code></p>
+  <p class="meta">28 passages · seed 20460676</p>
+  <p class="desc">Dawn breaks over mismatched parlor.</p>
+  <p class="ifid"><small>IFID: C108F2B4-006C-469A-8A05-D16A4ED34570</small></p>
+  <div class="actions">
+    <a class="btn play" href="games/cozy-tea-shop-03.html">Play</a>
+  </div>
+</article>
+<article class="card" data-genre="Cyberpunk Heist">
+  <span class="num">05</span>
+  <h2>Echoes of Heist Oath</h2>
+  <span class="badge">Cyberpunk Heist</span>
+  <p class="slug"><code>cyberpunk-heist-01</code></p>
+  <p class="meta">28 passages · seed 20251218</p>
+  <p class="desc">Dawn breaks over skybridge market.</p>
+  <p class="ifid"><small>IFID: B6B4F920-BED1-48B5-8C98-21CA2F835CD0</small></p>
+  <div class="actions">
+    <a class="btn play" href="games/cyberpunk-heist-01.html">Play</a>
+  </div>
+</article>
+<article class="card" data-genre="Deep-Sea Horror">
+  <span class="num">06</span>
+  <h2>Glass Horror Circuit</h2>
+  <span class="badge">Deep-Sea Horror</span>
+  <p class="slug"><code>deep-sea-horror-02</code></p>
+  <p class="meta">28 passages · seed 20355947</p>
+  <p class="desc">Dawn breaks over abandoned bathyscape.</p>
+  <p class="ifid"><small>IFID: 1CF68C15-7E90-4E24-869D-F09BA1C637C4</small></p>
+  <div class="actions">
+    <a class="btn play" href="games/deep-sea-horror-02.html">Play</a>
+  </div>
+</article>
+<article class="card" data-genre="Desert Caravan">
+  <span class="num">07</span>
+  <h2>Starlit Caravan Passage</h2>
+  <span class="badge">Desert Caravan</span>
+  <p class="slug"><code>desert-caravan-11</code></p>
+  <p class="meta">28 passages · seed 21298508</p>
+  <p class="desc">Dawn breaks over buried aqueduct.</p>
+  <p class="ifid"><small>IFID: 0C4CC364-CA23-4595-8796-B2E482478682</small></p>
+  <div class="actions">
+    <a class="btn play" href="games/desert-caravan-11.html">Play</a>
+  </div>
+</article>
+<article class="card" data-genre="Dungeon Delve">
+  <span class="num">08</span>
+  <h2>The Last Delve Horizon</h2>
+  <span class="badge">Dungeon Delve</span>
+  <p class="slug"><code>dungeon-delve-07</code></p>
+  <p class="meta">28 passages · seed 20879592</p>
+  <p class="desc">Dawn breaks over trap hall.</p>
+  <p class="ifid"><small>IFID: D3B36C42-BDE0-4780-A7DA-13B787E67969</small></p>
+  <div class="actions">
+    <a class="btn play" href="games/dungeon-delve-07.html">Play</a>
+  </div>
+</article>
+<article class="card" data-genre="Fairy-Tale Court">
+  <span class="num">09</span>
+  <h2>Glass Court Covenant</h2>
+  <span class="badge">Fairy-Tale Court</span>
+  <p class="slug"><code>fairy-tale-court-18</code></p>
+  <p class="meta">28 passages · seed 22031611</p>
+  <p class="desc">Dawn breaks over enchanted hedge.</p>
+  <p class="ifid"><small>IFID: 52687623-BB25-407E-B31C-AB9AFE9C0367</small></p>
+  <div class="actions">
+    <a class="btn play" href="games/fairy-tale-court-18.html">Play</a>
+  </div>
+</article>
+<article class="card" data-genre="Haunted Lighthouse">
+  <span class="num">10</span>
+  <h2>Starlit Lighthouse Passage</h2>
+  <span class="badge">Haunted Lighthouse</span>
+  <p class="slug"><code>haunted-lighthouse-12</code></p>
+  <p class="meta">28 passages · seed 21403237</p>
+  <p class="desc">Dawn breaks over tide cave.</p>
+  <p class="ifid"><small>IFID: BDFAB386-9819-4BB4-8969-069CB2917746</small></p>
+  <div class="actions">
+    <a class="btn play" href="games/haunted-lighthouse-12.html">Play</a>
+  </div>
+</article>
+<article class="card" data-genre="Mythic Labyrinth">
+  <span class="num">11</span>
+  <h2>The Last Labyrinth Signal</h2>
+  <span class="badge">Mythic Labyrinth</span>
+  <p class="slug"><code>mythic-labyrinth-09</code></p>
+  <p class="meta">28 passages · seed 21089050</p>
+  <p class="desc">Dawn breaks over starlit atrium.</p>
+  <p class="ifid"><small>IFID: 896AAA57-B5CF-4560-937D-6F72A2E1BD15</small></p>
+  <div class="actions">
+    <a class="btn play" href="games/mythic-labyrinth-09.html">Play</a>
+  </div>
+</article>
+<article class="card" data-genre="Neon Street-Racing">
+  <span class="num">12</span>
+  <h2>Glass Street-Racing Crown</h2>
+  <span class="badge">Neon Street-Racing</span>
+  <p class="slug"><code>neon-street-racing-17</code></p>
+  <p class="meta">28 passages · seed 21926882</p>
+  <p class="desc">Dawn breaks over sponsor penthouse.</p>
+  <p class="ifid"><small>IFID: CD1A52B8-D517-43E0-887A-472E02E1F80C</small></p>
+  <div class="actions">
+    <a class="btn play" href="games/neon-street-racing-17.html">Play</a>
+  </div>
+</article>
+<article class="card" data-genre="Orbital Station Survival">
+  <span class="num">13</span>
+  <h2>Shadows over Survival Signal</h2>
+  <span class="badge">Orbital Station Survival</span>
+  <p class="slug"><code>orbital-station-13</code></p>
+  <p class="meta">28 passages · seed 21507966</p>
+  <p class="desc">Dawn breaks over airlock gallery.</p>
+  <p class="ifid"><small>IFID: 9044C203-1429-4078-8527-C40F51F846BF</small></p>
+  <div class="actions">
+    <a class="btn play" href="games/orbital-station-13.html">Play</a>
+  </div>
+</article>
+<article class="card" data-genre="Philosophical Dreamscape">
+  <span class="num">14</span>
+  <h2>Echoes of Dreamscape Crown</h2>
+  <span class="badge">Philosophical Dreamscape</span>
+  <p class="slug"><code>philosophical-dreamscape-20</code></p>
+  <p class="meta">28 passages · seed 22241069</p>
+  <p class="desc">Dawn breaks over library of unfinished selves.</p>
+  <p class="ifid"><small>IFID: 76F02ACA-E77B-4B6F-AA8E-5A8D5CC16234</small></p>
+  <div class="actions">
+    <a class="btn play" href="games/philosophical-dreamscape-20.html">Play</a>
+  </div>
+</article>
+<article class="card" data-genre="Post-Apocalyptic Caravan">
+  <span class="num">15</span>
+  <h2>Shadows over Caravan Veil</h2>
+  <span class="badge">Post-Apocalyptic Caravan</span>
+  <p class="slug"><code>post-apoc-caravan-08</code></p>
+  <p class="meta">28 passages · seed 20984321</p>
+  <p class="desc">Dawn breaks over overpass fortress.</p>
+  <p class="ifid"><small>IFID: 6CC4EA5C-1739-435B-AB89-9DE8ECDF6B58</small></p>
+  <div class="actions">
+    <a class="btn play" href="games/post-apoc-caravan-08.html">Play</a>
+  </div>
+</article>
+<article class="card" data-genre="Space Opera">
+  <span class="num">16</span>
+  <h2>Shadows over Opera Harbor</h2>
+  <span class="badge">Space Opera</span>
+  <p class="slug"><code>space-opera-04</code></p>
+  <p class="meta">28 passages · seed 20565405</p>
+  <p class="desc">Dawn breaks over throne deck.</p>
+  <p class="ifid"><small>IFID: 94212058-1548-442A-97DC-729B485E1E0A</small></p>
+  <div class="actions">
+    <a class="btn play" href="games/space-opera-04.html">Play</a>
+  </div>
+</article>
+<article class="card" data-genre="Spy Thriller">
+  <span class="num">17</span>
+  <h2>Hollow Thriller Veil</h2>
+  <span class="badge">Spy Thriller</span>
+  <p class="slug"><code>spy-thriller-10</code></p>
+  <p class="meta">28 passages · seed 21193779</p>
+  <p class="desc">Dawn breaks over embassy gala.</p>
+  <p class="ifid"><small>IFID: E6B84F70-866C-4208-AF28-F2A6178E4FE2</small></p>
+  <div class="actions">
+    <a class="btn play" href="games/spy-thriller-10.html">Play</a>
+  </div>
+</article>
+<article class="card" data-genre="Steampunk Airship">
+  <span class="num">18</span>
+  <h2>Cipher of Airship Harbor</h2>
+  <span class="badge">Steampunk Airship</span>
+  <p class="slug"><code>steampunk-airship-06</code></p>
+  <p class="meta">28 passages · seed 20774863</p>
+  <p class="desc">Dawn breaks over cloud reef.</p>
+  <p class="ifid"><small>IFID: C97666C8-6EC1-44B9-9BFE-1A902282BCC2</small></p>
+  <div class="actions">
+    <a class="btn play" href="games/steampunk-airship-06.html">Play</a>
+  </div>
+</article>
+<article class="card" data-genre="Submarine Mutiny">
+  <span class="num">19</span>
+  <h2>Ashes at Mutiny Covenant</h2>
+  <span class="badge">Submarine Mutiny</span>
+  <p class="slug"><code>submarine-mutiny-19</code></p>
+  <p class="meta">28 passages · seed 22136340</p>
+  <p class="desc">Dawn breaks over torpedo bay.</p>
+  <p class="ifid"><small>IFID: 14CFE93D-606C-4A24-B4D4-583CE80F14CE</small></p>
+  <div class="actions">
+    <a class="btn play" href="games/submarine-mutiny-19.html">Play</a>
+  </div>
+</article>
+<article class="card" data-genre="Time-Loop Noir">
+  <span class="num">20</span>
+  <h2>The Last Noir Passage</h2>
+  <span class="badge">Time-Loop Noir</span>
+  <p class="slug"><code>time-loop-noir-05</code></p>
+  <p class="meta">28 passages · seed 20670134</p>
+  <p class="desc">Dawn breaks over alley with no exit.</p>
+  <p class="ifid"><small>IFID: 94C977A1-54A7-4472-AEF5-0074E989F529</small></p>
+  <div class="actions">
+    <a class="btn play" href="games/time-loop-noir-05.html">Play</a>
+  </div>
+</article>
+</main>
+<script>
+const q = document.getElementById('q');
+const genre = document.getElementById('genre');
+const cards = [...document.querySelectorAll('.card')];
+function filter() {
+  const term = (q.value || '').toLowerCase();
+  const g = genre.value;
+  cards.forEach(c => {
+    const text = c.innerText.toLowerCase();
+    const okG = !g || c.dataset.genre === g;
+    const okT = !term || text.includes(term);
+    c.style.display = okG && okT ? '' : 'none';
+  });
+}
+q.addEventListener('input', filter);
+genre.addEventListener('change', filter);
+</script>
+</body>
+</html>

@@ -16,9 +16,11 @@ input, select { padding:0.5rem 0.75rem; border-radius:8px; border:1px solid #334
 .card { background:var(--card); border-radius:12px; padding:1rem 1.25rem; border:1px solid #2a3358; }
 .num { opacity:0.5; font-size:0.85rem; }
 .badge { display:inline-block; background:#2d3a66; padding:0.2rem 0.5rem; border-radius:6px; font-size:0.75rem; }
+.slug { font-size:0.8rem; opacity:0.9; margin:0.35rem 0 0; }
+.slug code { font-size:0.78rem; }
 .meta { font-size:0.85rem; opacity:0.85; }
 .desc { font-size:0.9rem; line-height:1.45; }
-.actions { display:flex; gap:0.5rem; margin-top:0.75rem; }
+.actions { display:flex; gap:0.5rem; margin-top:0.75rem; flex-wrap:wrap; }
 .btn { text-decoration:none; padding:0.4rem 0.75rem; border-radius:8px; font-size:0.85rem; }
 .play { background:var(--accent); color:#0f1220; font-weight:600; }
 .src { border:1px solid #556; color:var(--text); }
@@ -28,10 +30,10 @@ input, select { padding:0.5rem 0.75rem; border-radius:8px; border:1px solid #334
 <header>
 <h1>Twine Endless Stories — Games Catalog</h1>
 <p>20 playable Twine 2 games — SugarCube endless horizons</p>
-<motion.div class="toolbar">
+<div class="toolbar">
 <label>Search <input type="search" id="q" placeholder="title, genre…"></label>
 <label>Genre <select id="genre"><option value="">All</option><option value="Alchemist&#x27;s Guild">Alchemist&#x27;s Guild</option><option value="Arctic Expedition">Arctic Expedition</option><option value="Clockwork Detective">Clockwork Detective</option><option value="Cozy Tea-Shop Mystery">Cozy Tea-Shop Mystery</option><option value="Cyberpunk Heist">Cyberpunk Heist</option><option value="Deep-Sea Horror">Deep-Sea Horror</option><option value="Desert Caravan">Desert Caravan</option><option value="Dungeon Delve">Dungeon Delve</option><option value="Fairy-Tale Court">Fairy-Tale Court</option><option value="Haunted Lighthouse">Haunted Lighthouse</option><option value="Mythic Labyrinth">Mythic Labyrinth</option><option value="Neon Street-Racing">Neon Street-Racing</option><option value="Orbital Station Survival">Orbital Station Survival</option><option value="Philosophical Dreamscape">Philosophical Dreamscape</option><option value="Post-Apocalyptic Caravan">Post-Apocalyptic Caravan</option><option value="Space Opera">Space Opera</option><option value="Spy Thriller">Spy Thriller</option><option value="Steampunk Airship">Steampunk Airship</option><option value="Submarine Mutiny">Submarine Mutiny</option><option value="Time-Loop Noir">Time-Loop Noir</option></select></label>
-</motion.div>
+</div>
 </header>
 <main class="grid" id="grid">
 
